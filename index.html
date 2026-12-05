@@ -26,7 +26,7 @@ main{max-width:640px;margin:0 auto;padding:0 16px 120px;width:100%;overflow-x:hi
 h2{color:var(--brown);margin:32px 0 4px}
 .sub{color:var(--mute);font-size:.9rem;margin:0 0 10px}
 .cat{margin:28px 0 8px;font-size:1.15rem;color:var(--pink);border-bottom:2px solid var(--line);padding-bottom:4px}
-.item{display:grid;grid-template-columns:minmax(0,1fr) 68px;align-items:center;gap:10px;width:100%;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 68px;align-items:center;gap:10px;width:100%;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:14px 0}
 .item .n{min-width:0;overflow-wrap:anywhere}.item .price{margin-top:2px}.qty{flex:none}.item .n small{display:block;color:var(--mute)}
 .price{font-weight:bold;white-space:nowrap}
 .qty{display:flex;align-items:center;gap:8px}
@@ -279,7 +279,7 @@ a.livro-btn{display:inline-block;text-decoration:none}
 .strip img.toque{animation:zoomFoto .4s ease}
 @keyframes zoomFoto{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.strip img.toque{animation:none}}
-.vit{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:8px 0 14px}
+.vit{background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;margin:8px 0 14px}
 .vfotos{height:min(230px,60vw);overflow:hidden}
 .vtrack{display:flex;gap:3px;width:max-content;height:100%;animation:desliza var(--d,20s) linear infinite}
 .vfotos img{display:block;height:100%;width:auto;aspect-ratio:1;flex:none;object-fit:cover;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .4s ease}
@@ -287,9 +287,9 @@ a.livro-btn{display:inline-block;text-decoration:none}
 .vfotos img.toque{transform:scale(1.05)}
 @keyframes desliza{to{transform:translateX(calc(-50% - 1.5px))}}
 @keyframes kb{from{scale:1}to{scale:1.1}}
-.vinfo{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px 14px}
+.vinfo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px 16px}
 .vm{color:var(--mute);font-size:.92rem}
-.vl{color:var(--pink);font-weight:bold;text-decoration:none;white-space:nowrap}
+.vl{display:inline-block;background:var(--pink);color:var(--btn-ink);font-weight:bold;font-size:1.02rem;text-decoration:none;white-space:nowrap;padding:11px 20px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .xmas .vit{background:rgba(0,0,0,.25);border-color:rgba(255,255,255,.15)}
 .xmas .vm{color:#d6ead9}
 @media (prefers-reduced-motion:reduce){.vtrack,.vfotos.uno img{animation:none}.vfotos{overflow-x:auto}}
@@ -491,6 +491,7 @@ document.addEventListener("click",function(){if(pal.getAttribute("data-palette")
 var modo="entrega";
 (function(){var E=document.getElementById("oentrega"),Rt=document.getElementById("oretira"),be=document.getElementById("bend"),fr=document.getElementById("pfrete"),er=document.getElementById("perro"),FR=fr.textContent;function set(m){modo=m;E.classList.toggle("on",m==="entrega");Rt.classList.toggle("on",m!=="entrega");be.hidden=m!=="entrega";fr.textContent=m==="entrega"?FR:"Retirada no Ateliê: Rua Manoel Alves dos Santos, Jandira – SP. Combinamos o horário pelo WhatsApp.";er.textContent="";sheet()}E.onclick=function(){set("entrega")};Rt.onclick=function(){set("retirada")};["pnome","pend","pobs"].forEach(function(id){document.getElementById(id).addEventListener("input",function(){er.textContent="";sheet()})});document.getElementById("sheet").addEventListener("click",function(e){if(!e.target.closest("#send"))return;var n=document.getElementById("pnome"),a=document.getElementById("pend");er.textContent="";if(!n.value.trim()){e.preventDefault();e.stopPropagation();er.textContent="Informe seu nome para continuar.";n.focus();return}if(modo==="entrega"&&!a.value.trim()){e.preventDefault();e.stopPropagation();er.textContent="Informe o endereço de entrega.";a.focus();return}sheet()},true)})();
 (function(){var mn=document.getElementById("menu");Array.prototype.forEach.call(mn.querySelectorAll(".strip"),function(st){var n=0,mi=1e9,e=st.nextElementSibling;while(e&&e.classList.contains("item")){n++;var pr=e.querySelector(".price");if(pr){var v=parseFloat(pr.textContent.replace(/[^\d,]/g,"").replace(",","."));if(v<mi)mi=v}e=e.nextElementSibling}var vit=document.createElement("div");vit.className="vit";var fo=document.createElement("div");fo.className="vfotos";var ims=Array.prototype.filter.call(st.children,function(x){return x.tagName==="IMG"});if(ims.length>1){var tr=document.createElement("div");tr.className="vtrack";tr.style.setProperty("--d",ims.length*9+"s");ims.forEach(function(im){tr.appendChild(im)});ims.forEach(function(im){var c=im.cloneNode(true);c.setAttribute("aria-hidden","true");tr.appendChild(c)});fo.appendChild(tr)}else{fo.className="vfotos uno";ims.forEach(function(im){fo.appendChild(im)})}vit.appendChild(fo);var inf=document.createElement("div");inf.className="vinfo";inf.innerHTML='<span class="vm">'+n+(n===1?" doce":" doces")+(isFinite(mi)&&mi<1e9?" \u00b7 a partir de "+R(mi):"")+'</span><a class="vl" href="#">Ver doces \u2192</a>';vit.appendChild(inf);st.parentNode.replaceChild(vit,st)});mn.addEventListener("click",function(e){var im=e.target.closest(".vfotos img");if(im){im.classList.add("toque");setTimeout(function(){im.classList.remove("toque")},420);return}var a=e.target.closest(".vl");if(a){e.preventDefault();var f=a.closest(".vit").nextElementSibling;if(f)f.scrollIntoView({behavior:"smooth",block:"start"})}})})();
+(function(){function pr(e){var p=e.querySelector(".price");return p?parseFloat(p.textContent.replace(/[^\d,]/g,"").replace(",",".")):0}function ord(par){var run=[],i,ch=Array.prototype.slice.call(par.children);ch.push(null);for(i=0;i<ch.length;i++){var x=ch[i];if(x&&x.classList.contains("item")){run.push(x);continue}if(run.length>1){var ref=run[run.length-1].nextSibling,sorted=run.slice().sort(function(a,b){return pr(a)-pr(b)});sorted.forEach(function(it){par.insertBefore(it,ref)})}run=[]}}var mn=document.getElementById("menu");ord(mn);Array.prototype.forEach.call(mn.querySelectorAll(".xmas"),ord)})();
 </script>
 </body>
 </html>
