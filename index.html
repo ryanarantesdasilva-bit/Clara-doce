@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ateliê Clara Doce – Confeitaria artesanal</title>
+<meta name="description" content="Ateliê Clara Doce – confeitaria artesanal sob encomenda em Jandira-SP. Veja o cardápio e faça seu pedido pelo WhatsApp.">
+<meta name="theme-color" content="#e8798f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ateliê Clara Doce – Confeitaria artesanal">
+<meta property="og:description" content="Conheça o Ateliê Clara Doce! Confeitaria artesanal sob encomenda em Jandira-SP 🎂🍬">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 12.5h13l-1.7 8.5q-.1.8-.9.8H8.1q-.8 0-.9-.8z' fill='%23e8798f'/%3E%3Cellipse cx='12' cy='11' rx='8' ry='2.8' fill='%23ffc4d2'/%3E%3Cellipse cx='12' cy='8.3' rx='6.2' ry='2.6' fill='%23ffc4d2'/%3E%3Cellipse cx='12' cy='5.8' rx='4' ry='2.3' fill='%23ffc4d2'/%3E%3Ccircle cx='12' cy='3.1' r='1.8' fill='%23d62d4f'/%3E%3C/svg%3E">
 <style>
 :root{--bg:#fff5f7;--card:#fff;--ink:#4a2c2a;--mute:#8a6a68;--pink:#e8798f;--brown:#6b3f2e;--line:#f3d3da;--xmas:#0f5a32;--gold:#e9d28a;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241816;--card:#33221f;--ink:#f7e6e2;--mute:#c9a9a4;--pink:#f08fa3;--line:#4d3430;--brown:#d9a98f;color-scheme:dark}}
@@ -334,6 +340,21 @@ a.livro-btn{display:inline-block;text-decoration:none}
 .fbm[hidden]{display:none}
 .fbm .fb{position:relative;width:100%;max-width:420px;margin:auto;box-sizing:border-box}
 .fbx{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--mute);font-size:1.9rem;line-height:1;cursor:pointer;padding:4px 10px}
+:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 6px;padding:4px 16px 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;background:var(--card);color:var(--pink);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:inherit;font-size:.85rem;white-space:nowrap;cursor:pointer}
+.cd{display:inline-block;margin:6px 0 10px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.14);font-weight:bold;font-size:.9rem}
+.fq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin:10px 0}
+.fq summary{cursor:pointer;font-weight:bold;padding:12px 0;color:var(--brown)}
+.fq p{margin:0 0 12px;color:var(--mute)}
+.rodape{text-align:center;color:var(--mute);font-size:.75rem;margin:22px 0 0}
+#menu [hidden]{display:none!important}
+.busca{margin:6px 0 4px}
+.busca .fi{border-radius:999px;padding:10px 18px}
+.sem{text-align:center;color:var(--mute);padding:14px}
+.chips{scroll-snap-type:x proximity}
+.chips button{scroll-snap-align:start}
 </style>
 </head>
 <body>
@@ -377,9 +398,22 @@ a.livro-btn{display:inline-block;text-decoration:none}
 <div class="deco" aria-hidden="true"></div>
 </div>
 </section>
+<section class="pagina" id="faq" aria-hidden="true" aria-label="Perguntas frequentes">
+<button class="tg" id="tg5" type="button"></button>
+<button class="volta" id="fechafaq" type="button"><span class="ic">📖</span> Voltar ao cardápio</button>
+<div class="in">
+<p class="eyebrow">Ateliê Clara Doce</p>
+<h2>Perguntas frequentes</h2>
+<details class="fq"><summary>Como faço meu pedido?</summary><p>Escolha os doces no cardápio, toque em “Ver pedido”, preencha seus dados e envie pelo WhatsApp. Confirmamos tudo por lá.</p></details>
+<details class="fq"><summary>Vocês trabalham só por encomenda?</summary><p>Sim! Nossos doces com frutas são feitos somente por encomenda, por isso peça com antecedência.</p></details>
+<details class="fq"><summary>Como funciona a entrega e o frete?</summary><p>Fazemos delivery. O primeiro pedido tem entrega grátis; nos próximos, a taxa é de R$ 1,00 por km, calculada pelo seu endereço e confirmada no WhatsApp.</p></details>
+<details class="fq"><summary>Posso retirar no ateliê?</summary><p>Pode sim! Rua Manoel Alves dos Santos, Jandira – SP. Combinamos o horário pelo WhatsApp.</p></details>
+<details class="fq"><summary>Como funcionam as encomendas de Natal?</summary><p>Aceitamos pedidos até o dia 20/12, com retiradas a partir do dia 23/12.</p></details>
+</div>
+</section>
 <header class="hero">
 <button class="hb" id="hb" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
-<nav class="mnav" id="mnav" hidden><a href="#cardapio">Ver cardápio</a><button type="button" id="abrirfrete"><span class="ic">📖</span> Valores e frete</button><button type="button" id="abrirenc"><span class="ic">📍</span> Faça sua encomenda</button></nav>
+<nav class="mnav" id="mnav" hidden><a href="#cardapio">Ver cardápio</a><button type="button" id="abrirfrete"><span class="ic">📖</span> Valores e frete</button><button type="button" id="abrirenc"><span class="ic">📍</span> Faça sua encomenda</button><button type="button" id="abrirfaq"><span class="ic">❓</span> Perguntas frequentes</button></nav>
 <button class="tg" id="tg" type="button"><span class="ic">🌸</span> Rosa</button>
 <button class="volta" id="volta" type="button"><span class="ic">←</span> Início</button>
 <h1>Ateliê Clara Doce</h1>
@@ -395,6 +429,7 @@ a.livro-btn{display:inline-block;text-decoration:none}
 <button id="mus" class="mus" type="button" aria-label="Ligar música de Natal" title="Música de Natal"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6"/></svg></button>
 <button class="fbbtn" id="fbopen" type="button" aria-haspopup="dialog">★ Avaliar o ateliê</button>
 <button class="topo" id="topo" type="button"><span class="ic">↑</span> Voltar ao topo</button>
+<p class="rodape" id="rodape"></p>
 </main>
 <div class="bar" id="bar" hidden><div><b id="cnt">0</b> item(ns) · <b id="tot">R$ 0,00</b></div><button class="btn" id="open">Ver pedido</button></div>
 <div class="sheet" id="sheet" hidden><div class="in">
@@ -461,10 +496,10 @@ function setPal(t){
  if(t!=="gold"&&t!=="navy"&&t!=="natal")t="pink";
  if(t!=="natal"&&typeof MU!=="undefined"&&MU)musAlt();
  if(t==="pink")pal.removeAttribute("data-palette");else pal.setAttribute("data-palette",t);
- ["tg","tg2","tg3","tg4"].forEach(function(i){document.getElementById(i).innerHTML=LABEL[t];document.getElementById(i).setAttribute("aria-label","Trocar tema")});
+ ["tg","tg2","tg3","tg4","tg5"].forEach(function(i){document.getElementById(i).innerHTML=LABEL[t];document.getElementById(i).setAttribute("aria-label","Trocar tema")});
  var qs=document.getElementById("qrs");if(t==="natal"){if(QRX)qs.src=QRX;else{qs.src=QRN;qrCor(QRN,[15,90,50],function(u){QRX=u;if((pal.getAttribute("data-palette")||"")==="natal")qs.src=u})}}else qs.src=t==="gold"?QRG:t==="navy"?QRN:QRP}
 function girar(){var c=pal.getAttribute("data-palette")||"pink",n=NEXT[c];setPal(n);if(n==="natal"&&!MU)musAlt();try{localStorage.setItem("pal",n)}catch(x){}}
-document.getElementById("tg").onclick=girar;document.getElementById("tg2").onclick=girar;document.getElementById("tg3").onclick=girar;document.getElementById("tg4").onclick=girar;
+document.getElementById("tg").onclick=girar;document.getElementById("tg2").onclick=girar;document.getElementById("tg3").onclick=girar;document.getElementById("tg4").onclick=girar;document.getElementById("tg5").onclick=girar;
 try{setPal(localStorage.getItem("pal"))}catch(e){setPal("pink")}
 
 var capa=document.getElementById("capa");
@@ -537,6 +572,12 @@ var modo="entrega";
 (function(){var box=document.getElementById("stars"),bs=Array.prototype.slice.call(box.children),tx=document.getElementById("fbtxt"),ms=document.getElementById("fbmsg"),nota=0,L=["","Poxa, vamos melhorar!","Pode melhorar","Bom","Muito bom!","Amei!"];function pinta(n){bs.forEach(function(b,i){var on=i<n;b.textContent=on?"\u2605":"\u2606";b.classList.toggle("on",on);b.setAttribute("aria-checked",i===n-1?"true":"false")});tx.textContent=n?L[n]+" ("+n+" de 5)":"Toque nas estrelas para avaliar"}bs.forEach(function(b){b.addEventListener("click",function(){nota=+b.getAttribute("data-n");ms.textContent="";pinta(nota)})});document.getElementById("fbsend").addEventListener("click",function(){if(!nota){ms.textContent="Escolha de 1 a 5 estrelas para enviar.";return}var c=(document.getElementById("fbc").value||"").trim(),m="Ol\u00e1! Quero deixar minha avalia\u00e7\u00e3o do Ateli\u00ea Clara Doce:\n"+new Array(nota+1).join("\u2605")+new Array(6-nota).join("\u2606")+" ("+nota+" de 5)";if(c)m+="\nComent\u00e1rio: "+c;ms.textContent="Obrigada pela sua avalia\u00e7\u00e3o! Abrindo o WhatsApp...";var u="https://wa.me/"+PHONE+"?text="+encodeURIComponent(m);try{sino()}catch(e){}setTimeout(function(){window.location.href=u},550)})})();
 (function(){var c=document.getElementById("capa");if(!c)return;var d=document.createElement("div");d.className="conf";d.setAttribute("aria-hidden","true");var h="",i;for(i=0;i<26;i++){var dot=i%3===0,w=dot?7:5,hh=dot?7:14,r=Math.round(Math.random()*180);h+='<i style="left:'+(Math.random()*96+1).toFixed(1)+'%;top:'+(Math.random()*94+2).toFixed(1)+'%;width:'+w+'px;height:'+hh+'px;'+(dot?'border-radius:50%;':'')+'transform:rotate('+r+'deg);--t:'+(6+Math.random()*6).toFixed(1)+'s;animation-delay:-'+(Math.random()*6).toFixed(1)+'s"></i>'}d.innerHTML=h;c.insertBefore(d,c.firstChild)})();
 (function(){var m=document.getElementById("fb");function abre(){m.hidden=false}function fecha(){m.hidden=true}document.getElementById("fbopen").addEventListener("click",abre);document.getElementById("fbx").addEventListener("click",fecha);m.addEventListener("click",function(e){if(e.target===m)fecha()});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!m.hidden)fecha()});document.getElementById("fbsend").addEventListener("click",function(){setTimeout(function(){if(/Obrigada/.test(document.getElementById("fbmsg").textContent))fecha()},700)})})();
+(function(){var cs=[].slice.call(document.querySelectorAll("#menu .cat,#menu .xmas h2")),sub=document.querySelector("main > .sub");if(sub&&cs.length){var nv=document.createElement("nav");nv.className="chips";nv.setAttribute("aria-label","Ir para a categoria");cs.forEach(function(el){var b=document.createElement("button");b.type="button";var t=el.querySelector(".ct");b.textContent=t?t.textContent:"Natal";b.onclick=function(){el.scrollIntoView({behavior:"smooth",block:"start"})};nv.appendChild(b)});sub.parentNode.insertBefore(nv,sub.nextSibling)}
+var x=document.querySelector(".xmas .sub");if(x){var n=new Date(),d=Math.round((new Date(n.getFullYear(),11,20)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);if(d>=0){var c=document.createElement("div");c.className="cd";c.textContent=d===0?"\u23f3 \u00daltimo dia para encomendar!":d===1?"\u23f3 Falta 1 dia para encomendar!":"\u23f3 Faltam "+d+" dias para encomendar!";x.parentNode.insertBefore(c,x.nextSibling)}}
+document.getElementById("rodape").textContent="\u00a9 "+new Date().getFullYear()+" Ateli\u00ea Clara Doce \u00b7 Rua Manoel Alves dos Santos, Jandira \u2013 SP";
+["pnome","pend"].forEach(function(id){var e=document.getElementById(id);try{var v=localStorage.getItem("ac_"+id);if(v)e.value=v}catch(z){}e.addEventListener("input",function(){try{localStorage.setItem("ac_"+id,e.value)}catch(z){}})});
+document.getElementById("abrirfaq").onclick=function(){var e=document.getElementById("faq");e.classList.add("aberta");e.setAttribute("aria-hidden","false");document.documentElement.classList.add("frete-aberta");e.scrollTop=0};document.getElementById("fechafaq").onclick=fecharFrete})();
+(function(){var mn=document.getElementById("menu"),ch=document.querySelector(".chips");if(!ch)return;var w=document.createElement("div");w.className="busca";w.innerHTML='<input id="busca" class="fi" type="search" placeholder="Buscar doce (ex.: brigadeiro)" aria-label="Buscar doce" autocomplete="off"><div class="sem" id="sem" hidden>Nenhum doce encontrado.</div>';ch.parentNode.insertBefore(w,ch);function nm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}var inp=document.getElementById("busca");inp.addEventListener("input",function(){var q=nm(inp.value.trim()),n=0;[].forEach.call(mn.querySelectorAll(".item"),function(it){var m=!q||nm(it.textContent).indexOf(q)>-1;it.hidden=!m;if(m&&q)n++});[].forEach.call(mn.querySelectorAll(".vit,.cat,.xmas h2,.xmas .sub,.xmas .cd"),function(e){e.hidden=!!q});var xm=mn.querySelector(".xmas");if(xm)xm.hidden=!!q&&!xm.querySelector(".item:not([hidden])");ch.hidden=!!q;document.getElementById("sem").hidden=!(q&&!n)})})();
 </script>
 </body>
 </html>
