@@ -9,6 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ateliê Clara Doce – Confeitaria artesanal">
 <meta property="og:description" content="Conheça o Ateliê Clara Doce! Confeitaria artesanal sob encomenda em Jandira-SP 🎂🍬">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"Ateliê Clara Doce","description":"Confeitaria artesanal sob encomenda em Jandira-SP","telephone":"+5511965722480","url":"https://ryanarantesdasilva-bit.github.io/Clara-doce/","sameAs":["https://www.instagram.com/atelieclaradoce"],"address":{"@type":"PostalAddress","streetAddress":"Rua Manoel Alves dos Santos","addressLocality":"Jandira","addressRegion":"SP","addressCountry":"BR"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 12.5h13l-1.7 8.5q-.1.8-.9.8H8.1q-.8 0-.9-.8z' fill='%23e8798f'/%3E%3Cellipse cx='12' cy='11' rx='8' ry='2.8' fill='%23ffc4d2'/%3E%3Cellipse cx='12' cy='8.3' rx='6.2' ry='2.6' fill='%23ffc4d2'/%3E%3Cellipse cx='12' cy='5.8' rx='4' ry='2.3' fill='%23ffc4d2'/%3E%3Ccircle cx='12' cy='3.1' r='1.8' fill='%23d62d4f'/%3E%3C/svg%3E">
 <style>
 :root{--bg:#fff5f7;--card:#fff;--ink:#4a2c2a;--mute:#8a6a68;--pink:#e8798f;--brown:#6b3f2e;--line:#f3d3da;--xmas:#0f5a32;--gold:#e9d28a;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -355,6 +356,18 @@ a.livro-btn{display:inline-block;text-decoration:none}
 .sem{text-align:center;color:var(--mute);padding:14px}
 .chips{scroll-snap-type:x proximity}
 .chips button{scroll-snap-align:start}
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);max-width:86vw;background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:.88rem;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:260}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#cnt.bump{display:inline-block;animation:bumpn .35s ease}
+@keyframes bumpn{50%{transform:scale(1.4)}}
+.chips button.on{background:var(--pink);color:var(--btn-ink);border-color:var(--pink)}
+.cf{position:fixed;left:var(--x);top:var(--y);width:7px;height:12px;border-radius:2px;pointer-events:none;z-index:300;animation:cfa .95s ease-out forwards}
+@keyframes cfa{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion:reduce){.cf,#cnt.bump{animation:none}}
+.avisonat{display:block;width:calc(100% - 32px);max-width:608px;margin:6px auto 4px;padding:10px 16px;border:1px solid var(--gold);border-radius:999px;background:var(--xmas);color:#fff;font:inherit;font-size:.9rem;font-weight:bold;cursor:pointer}
+.row{align-items:center;gap:10px}
+.row .rm{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--pink);background:none;color:var(--pink);font-size:1.1rem;line-height:1;padding:0;cursor:pointer}
+.row .rm+span{flex:1}
 </style>
 </head>
 <body>
@@ -578,6 +591,16 @@ document.getElementById("rodape").textContent="\u00a9 "+new Date().getFullYear()
 ["pnome","pend"].forEach(function(id){var e=document.getElementById(id);try{var v=localStorage.getItem("ac_"+id);if(v)e.value=v}catch(z){}e.addEventListener("input",function(){try{localStorage.setItem("ac_"+id,e.value)}catch(z){}})});
 document.getElementById("abrirfaq").onclick=function(){var e=document.getElementById("faq");e.classList.add("aberta");e.setAttribute("aria-hidden","false");document.documentElement.classList.add("frete-aberta");e.scrollTop=0};document.getElementById("fechafaq").onclick=fecharFrete})();
 (function(){var mn=document.getElementById("menu"),ch=document.querySelector(".chips");if(!ch)return;var w=document.createElement("div");w.className="busca";w.innerHTML='<input id="busca" class="fi" type="search" placeholder="Buscar doce (ex.: brigadeiro)" aria-label="Buscar doce" autocomplete="off"><div class="sem" id="sem" hidden>Nenhum doce encontrado.</div>';ch.parentNode.insertBefore(w,ch);function nm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}var inp=document.getElementById("busca");inp.addEventListener("input",function(){var q=nm(inp.value.trim()),n=0;[].forEach.call(mn.querySelectorAll(".item"),function(it){var m=!q||nm(it.textContent).indexOf(q)>-1;it.hidden=!m;if(m&&q)n++});[].forEach.call(mn.querySelectorAll(".vit,.cat,.xmas h2,.xmas .sub,.xmas .cd"),function(e){e.hidden=!!q});var xm=mn.querySelector(".xmas");if(xm)xm.hidden=!!q&&!xm.querySelector(".item:not([hidden])");ch.hidden=!!q;document.getElementById("sem").hidden=!(q&&!n)})})();
+(function(){var K="ac_q",_u=upd;upd=function(){var t=_u();try{localStorage.setItem(K,JSON.stringify(q))}catch(e){}return t};try{var sv=JSON.parse(localStorage.getItem(K)||"{}");Object.keys(sv).forEach(function(k){if(items[k]&&sv[k]>0)q[k]=sv[k]})}catch(e){}upd();
+var mn=document.getElementById("menu"),ts=document.createElement("div"),tt;ts.className="toast";ts.setAttribute("aria-live","polite");document.body.appendChild(ts);
+mn.addEventListener("click",function(e){var b=e.target.closest("button[data-d]");if(!b)return;var c=document.getElementById("cnt");c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump");if(+b.dataset.d>0){ts.textContent="\u2713 "+items[+b.dataset.i][0]+" adicionado";ts.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){ts.classList.remove("on")},1500)}});
+var reduz=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;function confete(el){if(reduz)return;var r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,cor=["var(--pink)","#ffd04d","#ffffff","#ff8fab","#4be08a"],i;for(i=0;i<28;i++){var p=document.createElement("i");p.className="cf";p.style.cssText="--x:"+cx+"px;--y:"+cy+"px;--dx:"+Math.round(Math.random()*280-140)+"px;--dy:"+Math.round(-60-Math.random()*200)+"px;--r:"+Math.round(Math.random()*540-270)+"deg;background:"+cor[i%5];document.body.appendChild(p);setTimeout(function(n){n.remove()},1000,p)}}
+document.getElementById("send").addEventListener("click",function(){confete(this)});document.getElementById("fbsend").addEventListener("click",function(){if(/Obrigada/.test(document.getElementById("fbmsg").textContent))confete(this)});
+var nv=document.querySelector(".chips"),cats=[].slice.call(document.querySelectorAll("#menu .cat,#menu .xmas h2")),tk=false;if(nv&&cats.length){var bs=[].slice.call(nv.children);window.addEventListener("scroll",function(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;var a=-1;cats.forEach(function(el,i){if(el.getBoundingClientRect().top<=140)a=i});bs.forEach(function(b,i){var on=i===a;if(b.classList.contains("on")!==on){b.classList.toggle("on",on);if(on)nv.scrollTo({left:b.offsetLeft-16,behavior:"smooth"})}})})},{passive:true})}})();
+(function(){[].forEach.call(document.querySelectorAll("#menu .qty button[data-i]"),function(b){b.setAttribute("aria-label",(+b.dataset.d>0?"Adicionar ":"Remover ")+items[+b.dataset.i][0])});
+var _sh=sheet;sheet=function(){_sh();var idx=[];items.forEach(function(it,i){if(q[i])idx.push(i)});[].forEach.call(document.querySelectorAll("#lines .row"),function(r,k){var b=document.createElement("button");b.type="button";b.className="rm";b.setAttribute("data-i",idx[k]);b.setAttribute("aria-label","Remover um");b.textContent="\u2212";r.insertBefore(b,r.firstChild)})};
+document.getElementById("lines").addEventListener("click",function(e){var b=e.target.closest(".rm");if(!b)return;var i=+b.dataset.i;q[i]=Math.max(0,(q[i]||0)-1);upd();sheet();if(document.getElementById("cnt").textContent==="0")document.getElementById("sheet").hidden=true});
+var xm=document.querySelector("#menu .xmas"),hero=document.querySelector("header.hero");if(xm&&hero){var n=new Date(),d=Math.round((new Date(n.getFullYear(),11,20)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);if(d>=0&&d<=60){var a=document.createElement("button");a.type="button";a.className="avisonat";a.textContent="\ud83c\udf84 Encomendas de Natal at\u00e9 20/12 \u00b7 Ver";a.onclick=function(){var s=document.getElementById("busca");if(s&&s.value){s.value="";s.dispatchEvent(new Event("input"))}xm.scrollIntoView({behavior:"smooth",block:"start"})};hero.parentNode.insertBefore(a,hero.nextSibling)}}})();
 </script>
 </body>
 </html>
